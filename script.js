@@ -279,7 +279,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const prevBtn = document.querySelector('.carousel-prev');
     const nextBtn = document.querySelector('.carousel-next');
     let currentSlide = 0;
-    let slideInterval;
+    let slideInterval = window.slideInterval;
 
     // Function to show a specific slide
     function showSlide(index) {
@@ -322,9 +322,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function startAutoSlide() {
       slideInterval = setInterval(() => {
-        const nextIndex = (currentSlide + 1) % slides.length;
-        showSlide(nextIndex);
+        nextSlide();
       }, 5000);
+      window.slideInterval = slideInterval;
+    }
+
+    function nextSlide() {
+      const nextIndex = (currentSlide + 1) % slides.length;
+      showSlide(nextIndex);
     }
 
     function startProgressAnimation() {
@@ -354,6 +359,10 @@ document.addEventListener('DOMContentLoaded', () => {
     // Initialize carousel
     startProgressAnimation();
     startAutoSlide();
+
+    // Expose only what later optimizers need
+    window.nextSlide = nextSlide;
+    window.startProgressAnimation = startProgressAnimation;
   }
 
   // Mobile Menu Toggle
@@ -377,38 +386,6 @@ document.addEventListener('DOMContentLoaded', () => {
       document.body.classList.remove('no-scroll');
     }
   });
-
-  // Add this to the JavaScript after your existing slide interval code
-  const progressBar = document.querySelector('.carousel-progress-bar');
-
-  // Start progress animation
-  function startProgressAnimation() {
-    if (progressBar) {
-      progressBar.classList.remove('animate');
-      // Trigger reflow
-      void progressBar.offsetWidth;
-      progressBar.classList.add('animate');
-    }
-  }
-
-  // Call this initially and whenever the slide changes
-  startProgressAnimation();
-
-  // Update the resetInterval function
-  function resetInterval() {
-    clearInterval(slideInterval);
-    startProgressAnimation();
-    slideInterval = setInterval(() => {
-      nextSlide();
-      startProgressAnimation();
-    }, 5000);
-  }
-
-  // Also call startProgressAnimation in your initial interval
-  slideInterval = setInterval(() => {
-    nextSlide();
-    startProgressAnimation();
-  }, 5000);
 
   // Debounce function to limit how often certain functions run
   function debounce(func, wait = 20, immediate = true) {
@@ -585,9 +562,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // Call preloadImages when the page loads
-  document.addEventListener('DOMContentLoaded', () => {
-    preloadImages(products);
-  });
+  preloadImages(products);
 
   // Fix for product images (add this at the end)
   setTimeout(() => {
@@ -848,21 +823,8 @@ document.addEventListener('DOMContentLoaded', () => {
     newMenuToggle.setAttribute('aria-expanded', 'false');
   }
 
-  // Make sure this is called when the DOM is loaded
-  document.addEventListener('DOMContentLoaded', () => {
-    // Remove older initialization of mobile menu
-    const oldMenuToggle = document.querySelector('.menu-toggle');
-    const navLinks = document.querySelector('.nav-links');
-    
-    if (oldMenuToggle) {
-      // Remove old event listeners
-      const newMenuToggle = oldMenuToggle.cloneNode(true);
-      oldMenuToggle.parentNode.replaceChild(newMenuToggle, oldMenuToggle);
-    }
-    
-    // Initialize the enhanced mobile menu
-    initializeMobileMenu();
-  });
+  // Initialize the enhanced mobile menu
+  initializeMobileMenu();
 
   // Add these functions to your script.js file
   function optimizeForMobile() {
@@ -884,12 +846,11 @@ document.addEventListener('DOMContentLoaded', () => {
       });
       
       // Optimize carousel for mobile - reduce autoplay speed to save resources
-      const slideInterval = window.slideInterval;
-      if (slideInterval) {
-        clearInterval(slideInterval);
+      if (window.slideInterval && window.nextSlide && window.startProgressAnimation) {
+        clearInterval(window.slideInterval);
         window.slideInterval = setInterval(() => {
-          nextSlide();
-          startProgressAnimation();
+          window.nextSlide();
+          window.startProgressAnimation();
         }, 7000); // Longer interval on mobile
       }
       
@@ -935,18 +896,13 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  // Add this to your DOMContentLoaded event
-  window.addEventListener('DOMContentLoaded', () => {
-    // ... existing code ...
-    
+  optimizeForMobile();
+  respectReducedMotion();
+
+  // Re-run optimizations on resize
+  window.addEventListener('resize', debounce(() => {
     optimizeForMobile();
-    respectReducedMotion();
-    
-    // Re-run optimizations on resize
-    window.addEventListener('resize', debounce(() => {
-      optimizeForMobile();
-    }, 250));
-  });
+  }, 250));
 
   // Additional performance optimizations
   function optimizePerformance() {
@@ -955,11 +911,11 @@ document.addEventListener('DOMContentLoaded', () => {
       document.documentElement.style.setProperty('--transition', 'all 0.2s ease');
       
       // Optimize carousel for mobile by increasing interval
-      if (window.slideInterval) {
+      if (window.slideInterval && window.nextSlide && window.startProgressAnimation) {
         clearInterval(window.slideInterval);
         window.slideInterval = setInterval(() => {
-          nextSlide();
-          startProgressAnimation();
+          window.nextSlide();
+          window.startProgressAnimation();
         }, 7000); // Longer interval on mobile
       }
     }
@@ -1011,9 +967,5 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // Call this function to initialize all optimizations
-  document.addEventListener('DOMContentLoaded', () => {
-    // ... other initialization code ...
-    
-    optimizePerformance();
-  });
+  optimizePerformance();
 });

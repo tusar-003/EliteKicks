@@ -22,10 +22,8 @@ self.addEventListener('install', (event) => {
 });
 
 self.addEventListener('fetch', (event) => {
-  const url = new URL(event.request.url);
-  
   // Handle image caching with optimized strategy
-  if (event.request.url.match(/\.(jpg|jpeg|png|gif|webp)$/)) {
+  if (event.request.destination === 'image' || event.request.url.match(/\.(jpg|jpeg|png|gif|webp)(\?|$)/i)) {
     event.respondWith(
       caches.match(event.request).then((cachedResponse) => {
         // Return cached response if available and not expired
@@ -41,7 +39,7 @@ self.addEventListener('fetch', (event) => {
         
         // Otherwise fetch new response and cache it
         return fetch(event.request).then((fetchResponse) => {
-          if (!fetchResponse || fetchResponse.status !== 200 || fetchResponse.type !== 'basic') {
+          if (!fetchResponse || fetchResponse.status !== 200) {
             return fetchResponse;
           }
           
