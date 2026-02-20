@@ -2,35 +2,42 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: 'Arial', sans-serif;
+    font-family: 'Poppins', sans-serif;
     backface-visibility: hidden;
 }
 
 :root {
-    --primary-color: #2c3e50;
-    --accent-color: #e74c3c;
-    --light-bg: #ecf0f1;
-    --text-color: #333;
-    --bg-color: #fff;
-    --card-bg: #fff;
-    --shadow-color: rgba(0, 0, 0, 0.1);
-    --transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    --primary-color: #1e293b;
+    --accent-color: #3b82f6;
+    --accent-hover: #2563eb;
+    --light-bg: #f8fafc;
+    --text-color: #334155;
+    --text-light: #64748b;
+    --bg-color: #ffffff;
+    --card-bg: #ffffff;
+    --shadow-color: rgba(15, 23, 42, 0.08);
+    --shadow-hover: rgba(15, 23, 42, 0.15);
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --border-radius: 12px;
     --bg-color-rgb: 255, 255, 255;
-    --primary-color-rgb: 44, 62, 80;
-    --light-bg-rgb: 236, 240, 241;
+    --primary-color-rgb: 30, 41, 59;
+    --light-bg-rgb: 248, 250, 252;
 }
 
 [data-theme="dark"] {
-    --primary-color: #3498db;
-    --accent-color: #e74c3c;
-    --light-bg: #2c3e50;
-    --text-color: #ecf0f1;
-    --bg-color: #1a1a1a;
-    --card-bg: #2c3e50;
+    --primary-color: #f8fafc;
+    --accent-color: #3b82f6;
+    --accent-hover: #60a5fa;
+    --light-bg: #1e293b;
+    --text-color: #e2e8f0;
+    --text-light: #94a3b8;
+    --bg-color: #0f172a;
+    --card-bg: #1e293b;
     --shadow-color: rgba(0, 0, 0, 0.3);
-    --bg-color-rgb: 26, 26, 26;
-    --primary-color-rgb: 52, 152, 219;
-    --light-bg-rgb: 44, 62, 80;
+    --shadow-hover: rgba(0, 0, 0, 0.5);
+    --bg-color-rgb: 15, 23, 42;
+    --primary-color-rgb: 248, 250, 252;
+    --light-bg-rgb: 30, 41, 59;
 }
 
 html {
@@ -140,22 +147,22 @@ button, a {
     top: 0;
     left: 0;
     width: 100%;
-    background: rgba(255, 255, 255, 0.95);
+    background: rgba(var(--bg-color-rgb), 0.95);
     padding: 0.7rem 0;
     z-index: 1000;
     transition: var(--transition);
     backdrop-filter: blur(10px);
-    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 4px 6px -1px var(--shadow-color);
 }
 
 [data-theme="dark"] .navbar {
-    background: rgba(26, 26, 26, 0.9);
+    background: rgba(var(--bg-color-rgb), 0.9);
 }
 
 .navbar.scrolled {
     padding: 0.7rem 0;
     background: var(--bg-color);
-    box-shadow: 0 5px 20px var(--shadow-color);
+    box-shadow: 0 10px 15px -3px var(--shadow-color);
 }
 
 .navbar .container {
@@ -234,6 +241,10 @@ button, a {
     padding: 0.5rem 0;
     transition: var(--transition);
     cursor: pointer;
+}
+
+.nav-links a:hover {
+    color: var(--accent-color);
 }
 
 .nav-links a::after {
@@ -591,7 +602,7 @@ button, a {
     width: 400px;
     height: calc(100vh - 60px);
     background: var(--bg-color);
-    box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+    box-shadow: -10px 0 15px -3px var(--shadow-color);
     transition: right 0.3s ease;
     z-index: 990;
     padding: 2rem;
@@ -681,16 +692,17 @@ button, a {
     background: var(--primary-color);
     color: white;
     border: none;
-    border-radius: 8px;
+    border-radius: var(--border-radius);
     cursor: pointer;
-    transition: transform 0.25s ease, background-color 0.25s ease;
+    transition: transform 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
     font-weight: 600;
     margin-top: 1.5rem;
 }
 
 .checkout-btn:hover {
-    background: #1a252f;
+    background: var(--accent-color);
     transform: translateY(-2px);
+    box-shadow: 0 4px 6px -1px var(--shadow-color);
 }
 
 /* Improved Hero Section */
@@ -858,12 +870,10 @@ button, a {
     border-radius: 50px;
     cursor: pointer;
     transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
-    font-weight: 700;
+    font-weight: 600;
     font-size: 1.1rem;
     letter-spacing: 0.5px;
-    box-shadow: 
-        0 8px 20px rgba(0,0,0,0.3),
-        0 0 15px rgba(231, 76, 60, 0.5);
+    box-shadow: 0 10px 15px -3px rgba(59, 130, 246, 0.4), 0 4px 6px -2px rgba(59, 130, 246, 0.2);
     position: relative;
     overflow: hidden;
     text-decoration: none;
@@ -871,11 +881,9 @@ button, a {
 }
 
 .cta-btn:hover {
-    transform: translateY(-3px) scale(1.05);
-    background-color: #c0392b;
-    box-shadow: 
-        0 15px 30px rgba(0,0,0,0.4),
-        0 0 20px rgba(231, 76, 60, 0.6);
+    transform: translateY(-3px) scale(1.02);
+    background-color: var(--accent-hover);
+    box-shadow: 0 20px 25px -5px rgba(59, 130, 246, 0.5), 0 10px 10px -5px rgba(59, 130, 246, 0.3);
 }
 
 .cta-btn::after {
@@ -1018,7 +1026,7 @@ button, a {
     color: var(--primary-color);
     cursor: pointer;
     transition: var(--transition);
-    border-radius: 8px;
+    border-radius: 50px;
     font-weight: 600;
     min-width: 100px;
     text-align: center;
@@ -1027,15 +1035,15 @@ button, a {
 .filter-btn:hover {
     background: var(--primary-color);
     color: white;
-    transform: translateY(-3px);
-    box-shadow: 0 5px 15px var(--shadow-color);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 6px -1px var(--shadow-color);
 }
 
 .filter-btn.active {
     background: var(--primary-color);
     color: white;
-    transform: translateY(-3px);
-    box-shadow: 0 5px 15px var(--shadow-color);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 6px -1px var(--shadow-color);
 }
 
 /* Product section header */
@@ -1057,9 +1065,9 @@ button, a {
 
 .product-card {
     background: var(--card-bg);
-    border-radius: 12px;
+    border-radius: var(--border-radius);
     overflow: hidden;
-    box-shadow: 0 5px 15px var(--shadow-color);
+    box-shadow: 0 4px 6px -1px var(--shadow-color), 0 2px 4px -1px var(--shadow-color);
     transition: transform 0.4s ease, box-shadow 0.4s ease;
     height: 100%;
     display: flex;
@@ -1075,7 +1083,7 @@ button, a {
 
 .product-card:hover {
     transform: translateY(-8px);
-    box-shadow: 0 15px 25px var(--shadow-color);
+    box-shadow: 0 20px 25px -5px var(--shadow-hover), 0 10px 10px -5px var(--shadow-hover);
     z-index: 2;
 }
 
@@ -1256,7 +1264,7 @@ button, a {
 .add-to-cart:hover {
     background: var(--accent-color);
     transform: scale(1.15) rotate(360deg);
-    box-shadow: 0 5px 15px rgba(231, 76, 60, 0.4);
+    box-shadow: 0 5px 15px rgba(59, 130, 246, 0.4);
 }
 
 .add-to-cart::after {
@@ -1745,9 +1753,9 @@ input:not(:checked) + .slider .fa-moon {
 
 .about-image {
     position: relative;
-    border-radius: 12px;
+    border-radius: var(--border-radius);
     overflow: hidden;
-    box-shadow: 0 15px 30px var(--shadow-color);
+    box-shadow: 0 20px 25px -5px var(--shadow-color), 0 10px 10px -5px var(--shadow-color);
 }
 
 .about-image img {
@@ -1785,12 +1793,13 @@ input:not(:checked) + .slider .fa-moon {
     text-align: center;
     padding: 1.5rem;
     background: var(--light-bg);
-    border-radius: 12px;
-    transition: transform 0.3s ease;
+    border-radius: var(--border-radius);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .stat:hover {
     transform: translateY(-5px);
+    box-shadow: 0 10px 15px -3px var(--shadow-color);
 }
 
 .stat span {

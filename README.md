@@ -68,23 +68,7 @@ This project is a tribute to the original EliteKicks brand. All product names, d
 - [Instagram](https://www.instagram.com/elitekicks.sc)
 - [TikTok](https://www.tiktok.com/@elitekicks.sc)
 
-## 📸 Screenshots
-
-### Home Page
-![Home Page](/Screenshots/Home-light.png)
-
-### Dark Mode
-![Dark Mode](/Screenshots/Home-dark.png)
-
-### Shopping Cart
-![Shopping Cart](/Screenshots/Shopping-Cart.png)
-
-### Mobile View
-![Mobile View](/Screenshots/Mobile-View.png)
-
-
-
-## 👏 Acknowledgements
+##  Acknowledgements
 
 - Images from [Unsplash](https://unsplash.com)
 - Icons from [Font Awesome](https://fontawesome.com)
